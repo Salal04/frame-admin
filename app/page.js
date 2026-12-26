@@ -2,7 +2,7 @@ import { sql, requireAdmin } from '@/lib/core'
 export default async function Home() {
   await requireAdmin()
   const [[s], days, ev] = await Promise.all([
-    sql`select (select count(*) from users) users,(select count(*) from users where status='active') active,(select count(*) from users where status='blocked') blocked,(select count(*) from videos) videos,(select count(*) from videos where flagged) flagged`,
+    sql`select (select count(*) from users where status='requested') pending,(select count(*) from users where status in ('invited','active','blocked')) users,(select count(*) from users where status='active') active,(select count(*) from users where status='blocked') blocked,(select count(*) from videos) videos,(select count(*) from videos where flagged) flagged`,
     sql`select to_char(at,'DD Mon') d, count(*)::int n from videos where at > now()-interval '14 days' group by 1, date(at) order by date(at)`,
     sql`select e.type, e.at, u.email from events e join users u on u.id=e.user_id order by e.at desc limit 15`])
   const max = Math.max(1, ...days.map(d => d.n))

@@ -4,7 +4,7 @@ export default async function Users({ searchParams }) {
   await requireAdmin()
   const h = +(await searchParams).history || 0
   const [users, backends, history] = await Promise.all([
-    sql`select u.id,u.email,u.status,u.backend_id,u.last_login,count(v.id)::int videos from users u left join videos v on v.user_id=u.id group by u.id order by u.id`,
+    sql`select u.id,u.email,u.status,u.backend_id,u.last_login,count(v.id)::int videos from users u left join videos v on v.user_id=u.id where u.status not in ('requested','rejected') group by u.id order by u.id`,
     sql`select id,name from backends order by id`,
     sql`select type,detail,at from events where user_id=${h} order by at desc limit 100`])
   return <><h1>Users</h1><form action={invite}><input name="email" type="email" placeholder="email@gmail.com" required /><button>Invite</button></form>
