@@ -1,6 +1,6 @@
 import { sql, requireAdmin } from '@/lib/core'
 import { savePlanDef, defaultPlan } from '@/lib/actions'
-const FIELDS = [['daily_builds', 'Videos built / day'], ['monthly_builds', 'Videos built / month'], ['daily_adds', 'Videos added / day'], ['daily_uploads', 'Uploads / day'], ['max_minutes', 'Max minutes / video']]
+const FIELDS = [['daily_builds', 'Videos built / day'], ['monthly_builds', 'Videos built / month'], ['daily_adds', 'Videos added / day'], ['daily_uploads', 'Uploads / day'], ['max_minutes', 'Max minutes / video'], ['support_hours', 'Reply within (hours)']]
 export default async function Plans() {
   await requireAdmin()
   const rows = await sql`select p.*, (select count(*) from users u where u.plan_id=p.id)::int users from plans p order by p.id`
