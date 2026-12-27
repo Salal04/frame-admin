@@ -1,4 +1,5 @@
 'use client'
+import Robot from '../Robot'
 import Script from 'next/script'
 import { useState } from 'react'
 export default function Login() {
@@ -9,5 +10,5 @@ export default function Login() {
       x.ok ? location.assign('/') : setErr('This account is not an admin.') } })
     window.google.accounts.id.renderButton(document.getElementById('g'), { theme: 'outline' })
   }
-  return <div className="card"><h2>Admin sign in</h2><div id="g" />{err}<Script src="https://accounts.google.com/gsi/client" onReady={start} /></div>
+  return <div className="card login"><Robot mood="wave" size={120} /><h2>Admin sign in</h2><div id="g" />{err}<Script src="https://accounts.google.com/gsi/client" onReady={start} /></div>
 }
