@@ -31,3 +31,13 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px
  table,tbody,tr,td{display:block}tr{border-bottom:2px solid #7060b955;padding:8px 0}td{border:0;padding:3px 0}
  .tiles{grid-template-columns:1fr 1fr}
 }
+/* calm cards: facts first, forms folded away */
+.card{padding:22px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.head h3{margin:0;min-width:0}.head span{flex:none;font-size:.85rem}
+span.wait{padding:2px 14px;border-radius:999px;background:#fff1c2;font-weight:600}
+.sub{color:var(--mute);margin:2px 0 14px}.links{display:flex;gap:16px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;margin:0 0 14px}.stats dt{color:var(--mute);font-size:.82rem}.stats dd{margin:0;font:600 1.15rem 'Fredoka',sans-serif}
+.card>details{border-top:1px solid #7060b926}details.card{padding:12px 22px}
+.stack{flex-direction:column;align-items:stretch;gap:12px;margin:8px 0 18px}.stack label{flex-direction:column;align-items:stretch;gap:4px}.stack>button{align-self:flex-start}
+main form>.stack,main .stack>input,main .stack>select{flex:none;width:100%}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #7060b926;padding-top:8px}.foot form{margin:0}
+button.quiet{background:var(--bg);color:var(--ink)}.tools{margin-bottom:12px}.scroll{max-height:280px;overflow:auto}.scroll p{margin:6px 0}
